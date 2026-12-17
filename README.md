@@ -27,8 +27,7 @@ OCx polarity is software programmable using the CCxP bit in the TIMx_CCER regist
 
 In PWM mode (1 or 2), TIMx_CNT and TIMx_CCRx are always compared to determine whether TIMx_CCRx≤TIMx_CNT or TIMx_CNT≤TIMx_CCRx (depending on the direction of the counter).
 
-The timer is able to generate PWM in edge-aligned mode or center-aligned mode depending on the CMS bits in the TIMx_CR1 register.
-STM32 PWM Frequency
+The timer is able to generate PWM in edge-aligned mode or center-aligned mode depending on the CMS bits in the TIMx_CR1 register.STM32 PWM Frequency
 
 In various applications, you’ll be in need to generate a PWM signal with a specific frequency. In servo motor control, LED drivers, motor drivers, and many more situations where you’ll be in need to set your desired frequency for the output PWM signal.
 
@@ -89,51 +88,87 @@ Step10. Double click on the the MCU part to open settings. Next to the Program F
  
 Step14. click on debug and simulate using simulation as shown below 
  ![image](https://github.com/vasanthkumarch/EXPERIMENT--07-SQUARE-WAVE-GENERATION-AT-THE-OUTPUT-PIN-USING-TIMER/assets/36288975/b8efbfc2-f0c5-4106-8117-3a6e7ac87f6c)
-
-
- 
-
-  
-
 ## STM 32 CUBE PROGRAM :
+  /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+
+#ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t *file, uint32_t line)
+{
+  /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* USER CODE END 6 */
+}
+#endif /* USE_FULL_ASSERT */
 
 
+```
 
 
 
 ## Output screen shots of proteus  :
+<img width="1399" height="909" alt="image" src="https://github.com/user-attachments/assets/b4ba1e60-c045-4421-b7ea-48b00d790b10" />
+
  
  
  ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
- 
+ <img width="1367" height="965" alt="image" src="https://github.com/user-attachments/assets/d492f91e-8736-4d33-af17-7de395c7dcf8" />
+
 
 ## DUTY CYCLE AND FREQUENCY CALCULATION 
-FOR PULSE AT 500
 
-TON = 
-TOFF=
-TOTAL TIME = 
-FREQUENCY = 1/(TOTAL TIME)
+### FOR PULSE AT 5000
 
-FOR PULSE AT 700
+TON = TOFF= TOTAL TIME = FREQUENCY = 1/(TOTAL TIME) TON = 5 × 0.1 = 0.5
 
-TON = 
-TOFF=
-TOTAL TIME = 
-FREQUENCY = 1/(TOTAL TIME)
+TOFF = 2 × 0.1 = 0.2
 
+TOTAL TIME = TON + TOFF = 0.5 + 0.2 = 0.7
 
-FOR PULSE AT 900
+FREQUENCY = 1 / (TOTAL TIME) = 1.43
 
-TON = 
-TOFF=
-TOTAL TIME = 
-FREQUENCY = 1/(TOTAL TIME)
+DUTY RATIO = TON / (TON + TOFF) = 0.5 / 0.7 = 0.71
+
+### FOR PULSE AT 7000
+
+TON = TOFF= TOTAL TIME = FREQUENCY = 1/(TOTAL TIME)
+
+TON = 6 × 0.1 = 0.6
+
+TOFF = 1.5 × 0.1 = 0.15
+
+TOTAL TIME = TON + TOFF = 0.6 + 0.15 = 0.75
+
+FREQUENCY = 1 / (TOTAL TIME) = 1.33
+
+DUTY RATIO = TON / (TON + TOFF) = 0.6 / 0.75 = 0.8
+
+### FOR PULSE AT 9000
+
+TON = TOFF= TOTAL TIME = FREQUENCY = 1/(TOTAL TIME) TON = 7 × 0.1 = 0.7
+
+TOFF = 1 × 0.1 = 0.1
+
+TOTAL TIME = TON + TOFF = 0.7 + 0.1 = 0.8
+
+FREQUENCY = 1 / (TOTAL TIME) = 1.25
+
+DUTY RATIO = TON / (TON + TOFF) = 0.7 / 0.8 = 0.87
 
 
 ## Result :
 A PWM Signal is generated using the following frequency and various duty cycles are simulated 
-
-
-
-
